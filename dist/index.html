@@ -13,219 +13,254 @@
   
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <script type="module" crossorigin src="/assets/index-Co2Oobq0.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-fDLCmCoT.css">
+  
+  <script type="module" crossorigin src="/assets/index-B_6Vtafn.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-kZ1X-Jfx.css">
 </head>
 <body>
-
-  <!-- Background Canvas for 3D Frame Scroll Animation -->
   <canvas id="animation-canvas"></canvas>
   <div class="canvas-vignette"></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
-  <!-- Header Navigation -->
-  <header class="navbar">
+  <header class="navbar" id="navbar">
     <div class="nav-container">
       <a href="#" class="nav-brand">
         <span class="brand-flower">🌸</span>
-        <span class="brand-text">Amul Cool</span>
+        <span class="brand-text">Amul <b>Cool</b></span>
       </a>
 
       <nav class="nav-links">
-        <a href="#features">Features</a>
+        <a href="#story">Our story</a>
+        <a href="#notes">Tasting notes</a>
         <a href="#experience">Experience</a>
-        <a href="#reviews">Reviews</a>
+        <a href="#collection">Flavours</a>
       </nav>
 
-      <button class="btn-primary">Buy Now</button>
+      <div class="nav-actions">
+        <button class="nav-search" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="btn-primary nav-buy">Buy now <i class="fa-solid fa-arrow-right"></i></button>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
+
+    <nav class="mobile-menu" aria-label="Mobile navigation">
+      <a href="#story">Our story</a>
+      <a href="#notes">Tasting notes</a>
+      <a href="#experience">Experience</a>
+      <a href="#collection">Flavours</a>
+    </nav>
   </header>
 
-  <!-- Main Web Content Layer (Overlays Canvas with Smooth Scroll) -->
   <main class="page-content">
-
-    <!-- HERO SECTION -->
     <section class="hero-section" id="hero">
       <div class="hero-wrapper">
-        <div class="hero-text-col">
+        <div class="hero-text-col reveal">
           <div class="badge-pill">
             <span class="badge-icon">🌸</span>
-            <span>New Exotic Flavours</span>
+            <span>The exotic collection</span>
           </div>
 
           <h1 class="hero-heading">
-            Fall in Love with <em>Every Sip</em>
+            Fall in love<br>with <em>every sip.</em>
           </h1>
 
           <p class="hero-subtext">
-            Amul Cool Exotic Rose Flavour. A luxurious blend of pure milk and the delicate essence of fresh roses, perfectly chilled for your refreshment.
+            A luxurious dance of pure milk and delicate rose essence, crafted for moments that deserve to feel extraordinary.
           </p>
 
           <div class="hero-actions">
-            <button class="btn-primary large">Experience It</button>
-            <a href="#experience" class="btn-text">
-              <i class="fa-solid fa-circle-play"></i>
-              <span>Watch Video</span>
+            <a class="btn-primary large" href="#collection">Discover the collection <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="#story" class="btn-text">
+              <span class="play-circle"><i class="fa-solid fa-play"></i></span>
+              <span>Our story</span>
             </a>
           </div>
-        </div>
 
-        <div class="hero-canvas-card">
-          <div class="canvas-badge">
-            <i class="fa-solid fa-arrows-up-down"></i>
-            <span>3D Interactive Scroll</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 1: MOMENT OF REFRESHMENT -->
-    <section class="section features-section" id="features">
-      <div class="section-container text-center">
-        <h2 class="section-title">More Than Milk. A Moment of Refreshment.</h2>
-        <p class="section-subtitle">Discover the perfect blend of rich milk and delicate rose.</p>
-
-        <div class="cards-grid three-cols">
-          <div class="feature-card">
-            <div class="card-icon">🥛</div>
-            <h3>Creamy Milk</h3>
-            <p>Made with the finest quality rich milk, sourced ethically for a silky smooth texture.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="card-icon">🌸</div>
-            <h3>Exotic Rose</h3>
-            <p>Infused with authentic exotic rose flavor, capturing the essence of freshly picked petals.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="card-icon">❄️</div>
-            <h3>Refreshingly Chilled</h3>
-            <p>Best enjoyed chilled for maximum refreshment on a warm summer day.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 2: THE ESSENCE OF QUALITY -->
-    <section class="section essence-section" id="experience">
-      <div class="section-container text-center">
-        <h2 class="section-title">The Essence of Quality</h2>
-        <p class="section-subtitle">Crafted with the finest ingredients for a truly luxurious experience.</p>
-
-        <div class="cards-grid three-cols">
-          <div class="feature-card">
-            <div class="card-icon">🌿</div>
-            <h3>Pure Milk</h3>
-            <p>Ethically sourced, farm-fresh milk, providing a rich and creamy foundation.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="card-icon">🌹</div>
-            <h3>Real Rose Extract</h3>
-            <p>Authentic extract from premium roses, delivering a delicate floral aroma.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="card-icon">✨</div>
-            <h3>Natural Sweetness</h3>
-            <p>Perfectly balanced sweetness that enhances without overpowering.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: EXPLORE THE COLLECTION -->
-    <section class="section collection-section" id="reviews">
-      <div class="section-container text-center">
-        <h2 class="section-title">Explore the Collection</h2>
-        <p class="section-subtitle">Discover our range of premium flavored milk beverages.</p>
-
-        <div class="cards-grid three-cols">
-          <!-- Product Card 1 -->
-          <div class="product-card">
-            <div class="product-img-wrapper">
-              <img src="/assets/classic_rose-Ub5NNtz9.png" alt="Classic Rose Amul Cool Exotic" loading="lazy">
+          <div class="hero-proof">
+            <div class="proof-avatars">
+              <span>🌹</span><span>🥛</span><span>✨</span>
             </div>
-            <h3>Classic Rose</h3>
-            <button class="btn-outline">View Details</button>
+            <div><strong>4.9 / 5</strong><span>Loved across India</span></div>
           </div>
+        </div>
 
-          <!-- Product Card 2 -->
-          <div class="product-card">
-            <div class="product-img-wrapper">
-              <img src="/assets/royal_kesar-CZGbeCn4.png" alt="Royal Kesar Amul Cool Exotic" loading="lazy">
-            </div>
-            <h3>Royal Kesar</h3>
-            <button class="btn-outline">View Details</button>
-          </div>
-
-          <!-- Product Card 3 -->
-          <div class="product-card">
-            <div class="product-img-wrapper">
-              <img src="/assets/velvet_badam-x7XU6Uxj.png" alt="Velvet Badam Amul Cool Exotic" loading="lazy">
-            </div>
-            <h3>Velvet Badam</h3>
-            <button class="btn-outline">View Details</button>
+        <div class="hero-canvas-card reveal delay-1">
+          <div class="flavour-orb orb-one"></div>
+          <div class="flavour-orb orb-two"></div>
+          <div class="scroll-guide">
+            <span>Scroll to explore</span>
+            <i class="fa-solid fa-arrow-down"></i>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: FAQ ACCORDION -->
+    <div class="marquee" aria-label="Brand qualities">
+      <div class="marquee-track">
+        <span>Pure milk</span><i>✦</i><span>Exotic botanicals</span><i>✦</i><span>Slow crafted</span><i>✦</i><span>Served chilled</span><i>✦</i>
+        <span>Pure milk</span><i>✦</i><span>Exotic botanicals</span><i>✦</i><span>Slow crafted</span><i>✦</i><span>Served chilled</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="section story-section" id="story">
+      <div class="section-container story-grid">
+        <div class="story-visual reveal">
+          <span class="story-index">01</span>
+          <div class="story-card">
+            <span class="story-kicker">THE SENSORY EDIT</span>
+            <blockquote>“A bottle full of calm, colour and beautifully balanced flavour.”</blockquote>
+            <div class="story-seal"><i class="fa-solid fa-leaf"></i><span>Made with<br>care</span></div>
+          </div>
+        </div>
+
+        <div class="story-copy reveal delay-1">
+          <span class="eyebrow">A little escape in every bottle</span>
+          <h2 class="section-title">More than milk.<br><em>A moment of delight.</em></h2>
+          <p>We bring together the richness of Amul dairy with the romance of rose. The result is silky, fragrant and refreshingly different—an everyday ritual transformed.</p>
+          <div class="story-stats">
+            <div><strong>100%</strong><span>Real milk</span></div>
+            <div><strong>0</strong><span>Ordinary moments</span></div>
+            <div><strong>360°</strong><span>Sensory pleasure</span></div>
+          </div>
+          <a class="text-link" href="#notes">Explore the craft <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section notes-section" id="notes">
+      <div class="section-container">
+        <div class="section-heading reveal">
+          <div>
+            <span class="eyebrow">The tasting ritual</span>
+            <h2 class="section-title">Three notes.<br><em>One perfect balance.</em></h2>
+          </div>
+          <p>Designed to unfold gently: a floral opening, a creamy heart and a cool, clean finish.</p>
+        </div>
+
+        <div class="note-grid">
+          <article class="note-card reveal">
+            <div class="note-number">01</div>
+            <div class="note-icon">🌹</div>
+            <h3>The opening</h3>
+            <p>Delicate rose petals meet a fragrant floral lift.</p>
+            <span>TOP NOTE</span>
+          </article>
+          <article class="note-card featured reveal delay-1">
+            <div class="note-number">02</div>
+            <div class="note-icon">🥛</div>
+            <h3>The heart</h3>
+            <p>Rich, velvety milk creates a beautifully creamy body.</p>
+            <span>HEART NOTE</span>
+          </article>
+          <article class="note-card reveal delay-2">
+            <div class="note-number">03</div>
+            <div class="note-icon">❄️</div>
+            <h3>The finish</h3>
+            <p>Subtle sweetness fades into a cool, refreshing finish.</p>
+            <span>BASE NOTE</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience-section" id="experience">
+      <div class="section-container experience-grid">
+        <div class="experience-copy reveal">
+          <span class="eyebrow">The perfect serve</span>
+          <h2 class="section-title">Chilled.<br><em>Shared. Remembered.</em></h2>
+          <p>Turn a simple sip into a small ceremony. Keep it cold, pour it slowly, and let the aroma arrive first.</p>
+          <ul class="serve-list">
+            <li><span><i class="fa-solid fa-temperature-arrow-down"></i></span><div><strong>Serve at 4–7°C</strong><small>For the silkiest texture</small></div></li>
+            <li><span><i class="fa-solid fa-glass-water"></i></span><div><strong>Pour into a stem glass</strong><small>Let the fragrance bloom</small></div></li>
+            <li><span><i class="fa-solid fa-user-group"></i></span><div><strong>Enjoy with someone</strong><small>Every sip feels better shared</small></div></li>
+          </ul>
+        </div>
+        <div class="temperature-card reveal delay-1">
+          <div class="temp-top"><span>BEST SERVED</span><i class="fa-solid fa-snowflake"></i></div>
+          <div class="temperature"><strong>4°</strong><span>C</span></div>
+          <div class="temperature-scale"><span></span></div>
+          <p><i class="fa-solid fa-droplet"></i> Perfect chill</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section collection-section" id="collection">
+      <div class="section-container">
+        <div class="collection-heading reveal">
+          <div>
+            <span class="eyebrow">Find your favourite</span>
+            <h2 class="section-title">The exotic <em>collection</em></h2>
+          </div>
+          <a class="text-link" href="#collection">View all flavours <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="collection-grid">
+          <article class="collection-card rose reveal">
+            <div class="flavour-label"><span>01</span><small>FLORAL</small></div>
+            <div class="product-img-wrapper"><img src="/assets/classic_rose-Ub5NNtz9.png" alt="Classic Rose Amul Cool Exotic"></div>
+            <div class="collection-info"><div><span>PURE &amp; FRAGRANT</span><h3>Classic Rose</h3></div><button aria-label="View Classic Rose"><i class="fa-solid fa-arrow-right"></i></button></div>
+          </article>
+          <article class="collection-card kesar reveal delay-1">
+            <div class="flavour-label"><span>02</span><small>AROMATIC</small></div>
+            <div class="product-img-wrapper"><img src="/assets/royal_kesar-CZGbeCn4.png" alt="Royal Kesar Amul Cool Exotic"></div>
+            <div class="collection-info"><div><span>RICH &amp; REGAL</span><h3>Royal Kesar</h3></div><button aria-label="View Royal Kesar"><i class="fa-solid fa-arrow-right"></i></button></div>
+          </article>
+          <article class="collection-card badam reveal delay-2">
+            <div class="flavour-label"><span>03</span><small>NUTTY</small></div>
+            <div class="product-img-wrapper"><img src="/assets/velvet_badam-x7XU6Uxj.png" alt="Velvet Badam Amul Cool Exotic"></div>
+            <div class="collection-info"><div><span>SMOOTH &amp; SILKY</span><h3>Velvet Badam</h3></div><button aria-label="View Velvet Badam"><i class="fa-solid fa-arrow-right"></i></button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quote-section">
+      <div class="section-container quote-grid reveal">
+        <div class="quote-mark">“</div>
+        <blockquote>It’s not just a flavoured milk. It tastes like taking a beautiful pause.</blockquote>
+        <div class="quote-author">
+          <div class="author-avatar">AK</div>
+          <div><strong>Ananya Kapoor</strong><span>Verified taste explorer</span></div>
+          <div class="quote-rating">★★★★★</div>
+        </div>
+      </div>
+    </section>
+
     <section class="section faq-section">
-      <div class="section-container max-800 text-center">
-        <h2 class="section-title">Common Queries</h2>
-        <p class="section-subtitle">Everything you need to know about our exotic flavors.</p>
-
-        <div class="accordion-list">
+      <div class="section-container faq-grid">
+        <div class="faq-heading reveal">
+          <span class="eyebrow">Need to know</span>
+          <h2 class="section-title">A few good<br><em>answers.</em></h2>
+        </div>
+        <div class="accordion-list reveal delay-1">
           <div class="accordion-item active">
-            <button class="accordion-header">
-              <span>What is the best way to serve Amul Cool?</span>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="accordion-content">
-              <p>Serve ice-cold directly from the bottle or poured into a chilled glass with rose petals for the ultimate sensory experience.</p>
-            </div>
+            <button class="accordion-header"><span>What is the best way to serve Amul Cool?</span><i class="fa-solid fa-plus"></i></button>
+            <div class="accordion-content"><p>Serve it ice-cold directly from the bottle or pour it into a chilled glass with rose petals.</p></div>
           </div>
-
           <div class="accordion-item">
-            <button class="accordion-header">
-              <span>How should I store the bottles?</span>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="accordion-content">
-              <p>Store in a refrigerated environment between 2°C to 4°C to maintain maximum freshness, silky texture, and aromatic flavor notes.</p>
-            </div>
+            <button class="accordion-header"><span>How should I store the bottles?</span><i class="fa-solid fa-plus"></i></button>
+            <div class="accordion-content"><p>Keep the bottles refrigerated between 2°C and 4°C to preserve freshness and flavour.</p></div>
           </div>
-
           <div class="accordion-item">
-            <button class="accordion-header">
-              <span>Where can I find these flavors?</span>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="accordion-content">
-              <p>Available at all leading retail outlets, Amul Scooping Parlours, and online delivery platforms nationwide.</p>
-            </div>
+            <button class="accordion-header"><span>Where can I find these flavours?</span><i class="fa-solid fa-plus"></i></button>
+            <div class="accordion-content"><p>Look for Amul Cool Exotic at leading stores and Amul parlours near you.</p></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: SENSORY JOURNEY BANNER -->
     <section class="banner-section">
-      <div class="banner-content text-center">
-        <span class="banner-tag">SENSORY JOURNEY</span>
-        <h2 class="banner-title">
-          Experience the delicate balance of floral notes and creamy indulgence.
-        </h2>
-        <button class="btn-light">Explore the Process</button>
+      <div class="banner-orbit"></div>
+      <div class="banner-content reveal">
+        <span class="banner-tag">OPEN A BOTTLE. OPEN A MOMENT.</span>
+        <h2 class="banner-title">Taste the extraordinary.</h2>
+        <a class="btn-light" href="#collection">Find your flavour <i class="fa-solid fa-arrow-right"></i></a>
       </div>
     </section>
-
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="footer-container">
       <div class="footer-brand">
@@ -254,6 +289,6 @@
       <span class="country-badge">📍 India</span>
     </div>
   </footer>
-
+
 </body>
 </html>

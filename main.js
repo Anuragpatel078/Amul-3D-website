@@ -2,8 +2,10 @@
    AMUL COOL EXOTIC - MAIN JS ENGINE
    ========================================================================== */
 
-const FRAME_COUNT = 240;
 const FOLDER_PATH = './ezgif-821bc68a0f827449-jpg';
+const FIRST_FRAME_NUMBER = 29;
+const LAST_FRAME_NUMBER = 240;
+const FRAME_COUNT = LAST_FRAME_NUMBER - FIRST_FRAME_NUMBER + 1;
 
 const frames = [];
 let targetFrameIndex = 0;
@@ -12,13 +14,14 @@ let currentFrameIndex = 0;
 const canvas = document.getElementById('animation-canvas');
 const ctx = canvas.getContext('2d');
 
-// Format frame URL (ezgif-frame-001.jpg)
+// Format frame URL for the available 3D sequence (ezgif-frame-029.jpg onwards)
 function getFrameUrl(index) {
-  const paddedIndex = String(index + 1).padStart(3, '0');
+  const frameNumber = FIRST_FRAME_NUMBER + index;
+  const paddedIndex = String(frameNumber).padStart(3, '0');
   return `${FOLDER_PATH}/ezgif-frame-${paddedIndex}.jpg`;
 }
 
-// Preload 240 frames
+// Preload the available frames
 function preloadFrames() {
   for (let i = 0; i < FRAME_COUNT; i++) {
     const img = new Image();
@@ -102,7 +105,7 @@ function animationLoop() {
   requestAnimationFrame(animationLoop);
 }
 
-// Calculate target frame ensuring 100% complete sequence (frame 0 to 239)
+// Map the full page scroll to the complete available frame sequence
 function updateFrameFromScroll() {
   const scrollTop = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -132,6 +135,60 @@ function setupAccordions() {
   });
 }
 
+function setupRevealAnimations() {
+  const revealItems = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    revealItems.forEach(item => item.classList.add('visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealItems.forEach(item => observer.observe(item));
+}
+
+function setupPageEnhancements() {
+  const navbar = document.querySelector('#navbar');
+  const progress = document.querySelector('.scroll-progress span');
+  const menuToggle = document.querySelector('.menu-toggle');
+  const mobileMenu = document.querySelector('.mobile-menu');
+
+  const updatePageState = () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = `${scrollRange > 0 ? Math.min(100, (scrollTop / scrollRange) * 100) : 0}%`;
+    navbar.classList.toggle('scrolled', scrollTop > 30);
+  };
+
+  window.addEventListener('scroll', updatePageState, { passive: true });
+  updatePageState();
+
+  menuToggle?.addEventListener('click', () => {
+    const isOpen = menuToggle.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    mobileMenu?.classList.toggle('open', isOpen);
+  });
+
+  document.querySelectorAll('.mobile-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      menuToggle.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  document.querySelector('.nav-buy')?.addEventListener('click', () => {
+    document.querySelector('#collection')?.scrollIntoView({ behavior: 'smooth' });
+  });
+}
+
 // Input Listeners (Scroll, Wheel, Touch)
 function setupInputListeners() {
   window.addEventListener('scroll', updateFrameFromScroll, { passive: true });
@@ -142,6 +199,8 @@ function setupInputListeners() {
 function init() {
   setupInputListeners();
   setupAccordions();
+  setupRevealAnimations();
+  setupPageEnhancements();
   preloadFrames();
   resizeCanvas();
   updateFrameFromScroll();
